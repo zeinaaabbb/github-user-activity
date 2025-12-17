@@ -19,7 +19,7 @@ async function githubActivity(username){
     if (!response.ok){
         throw new Error(`HTTP error! status: ${response.status}`);
     } else {
-        console.log('Github Activity Output: -----------------------')
+        console.log('GitHub Activity Output: -----------------------')
     }
 
     const data = await response.json();
@@ -31,7 +31,7 @@ async function githubActivity(username){
     data.forEach(activity => {
 
         if (activity.type === "PushEvent") {
-                console.log(`- Push to ${activity.repo.name}`);
+                console.log(`- Pushed commits to ${activity.repo.name}`);
         } else if (activity.type === 'IssuesEvent'){
             console.log(`- A new issue ${activity.payload.action} in ${activity.repo.name}`)
         } else if (activity.type === 'DeleteEvent'){
